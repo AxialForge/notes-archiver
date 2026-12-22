@@ -1,0 +1,19 @@
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+.DS_Store
+# Private data never belongs in this repo. Tests make their own.
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.storedata*
+*.m4a
+*.qta
+*.key
+key
+Notes Archive/
+build/
+# Working papers, kept out of a public repo
+HANDOVER.md
