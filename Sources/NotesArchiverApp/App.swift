@@ -23,6 +23,9 @@ struct NotesArchiverApp: App {
                 Button("Settings…") { delegate.show(.settings) }.keyboardShortcut(",")
             }
             CommandGroup(replacing: .help) {
+                Link("Notes Archiver Guide", destination: URL(string: "https://github.com/AxialForge/notes-archiver/blob/main/docs/Guide.md")!)
+                // The app never goes online by itself, so it cannot tell when there is a new version.
+                Link("Look for a New Version", destination: URL(string: "https://github.com/AxialForge/notes-archiver/releases/latest")!)
                 Button("Licenses") { if let file = Bundle.main.url(forResource: "Licenses", withExtension: "txt") { NSWorkspace.shared.open(file) } }
             }
             CommandGroup(before: .sidebar) {

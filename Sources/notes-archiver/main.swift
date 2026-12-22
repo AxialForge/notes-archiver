@@ -13,7 +13,11 @@ let place = URL(fileURLWithPath: folder), keys: (String) -> KeyStore = { _ in Fi
 do {
     let archive = Archive.exists(at: place) ? try Archive.open(at: place, keyStore: keys) : try Archive.create(at: place, keyStore: keys).archive
     switch command {
-    case "run": print(try Importer(archive: archive, paths: SourcePaths(home: home)).run())
+    case "run":
+        let importer = Importer(archive: archive, paths: SourcePaths(home: home))
+        // As if the check ran some days ago, for demos.
+        if let days = value("--days-ago").flatMap(Double.init) { importer.now = { Int64((Date().timeIntervalSince1970 - days * 86_400) * 1000) } }
+        print(try importer.run())
     case "status": print(try archive.status())
     default:
         let problems = try archive.verify()

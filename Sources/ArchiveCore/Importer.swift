@@ -28,7 +28,8 @@ public final class Importer {
     /// Asked for each new file, with its size in bytes. True leaves it for a later check, for example a large file while on battery.
     public var postpone: (Int64) -> Bool = { _ in false }
     static let postponed = "waiting for power"
-    var now: () -> Int64 = nowMilliseconds
+    /// Tests and demos set the clock.
+    public var now: () -> Int64 = nowMilliseconds
     /// Tests throw from here to imitate a crash.
     var checkpoint: (String) throws -> Void = { _ in }
 

@@ -10,10 +10,12 @@ swift build "${FLAGS[@]}"
 BIN=$(swift build "${FLAGS[@]}" --show-bin-path)
 NAME="Notes Archiver" ID_SUFFIX=""
 [[ -n "$TEST" ]] && NAME="Notes Archiver Test" ID_SUFFIX="-test"
-APP="build/$NAME.app"
+APP="${INTO:-build}/$NAME.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/NotesArchiverApp" "$APP/Contents/MacOS/NotesArchiver"
+# The debug symbols name every source file with its full path, which has the builder's user name in it.
+strip -S "$APP/Contents/MacOS/NotesArchiver"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # The licenses of everything inside. The app shows this file from its Help menu.
 {
@@ -34,7 +36,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.1.0</string>
-  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleVersion</key><string>2</string>
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>© 2026 AxialForge</string>
   <key>LSMinimumSystemVersion</key><string>14.4</string>

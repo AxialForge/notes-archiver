@@ -34,5 +34,8 @@ CloudRecordings.db + files -> VoiceMemosSource --/                   \--> Backup
 - If `NoteContent` reads the same data differently, raise `NoteContent.parser`.
 - Never import Apple's `SQLite3` next to `CSQLCipher`. The names collide.
 
+## Releasing
+`./release.sh` builds for Apple silicon and Intel, signs, has Apple notarize the disk image, and writes checksums. It stops if a path or user name from this Mac is in the app. It publishes nothing.
+
 ## Trying the app on made-up data
 `TEST=1 ./build-app.sh` builds a copy with its own ID. Start it with `--home <made-up home> --archive <folder> --key-file <file> --fake-unlock`. `--fake-unlock` works only with `--key-file`: whoever has that file can open the archive anyway.
