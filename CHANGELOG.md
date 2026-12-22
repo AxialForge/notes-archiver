@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1, beta
+Fixes for backups and restores.
+
+- A restore stops if the backup drive disappears halfway. Before, it finished as if all was well, with the remaining files missing
+- A damaged file in the archive no longer replaces the good copy in a backup
+- A damaged newest restore point no longer looks like a wrong recovery key, so older restore points can be used
+- A folder left behind by an interrupted restore no longer blocks the next one
+
 ## 0.1.0, beta
 First public release.
 
