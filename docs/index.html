@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes Archiver: a history for Apple Notes</title>
+<meta name="description" content="A free Mac app that keeps a permanent, encrypted copy of your Apple Notes with the history of every note, and of your Voice Memos. Everything stays on your Mac.">
+<meta property="og:title" content="Notes Archiver: a history for Apple Notes">
+<meta property="og:description" content="A free Mac app that keeps a permanent, encrypted copy of your Apple Notes with the history of every note, and of your Voice Memos. Everything stays on your Mac.">
+<meta property="og:image" content="https://axialforge.github.io/notes-archiver/images/history.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Notes Archiver</a>
+    <nav aria-label="Site">
+      <a href="#try">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#install">Install</a>
+      <a href="guide.html">Guide</a>
+      <a href="privacy.html" class="opt">Privacy</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/notes-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <img class="appicon" src="images/icon.png" alt="Notes Archiver icon">
+      <h1>Your notes, and what they said before.</h1>
+      <p class="lede">Notes Archiver keeps a permanent, encrypted copy of your Apple Notes with the history of every note, and of your Voice Memos. If you change or delete something, the earlier version is still there.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/notes-archiver/releases/latest/download/NotesArchiver.dmg">Download 0.1.0 beta</a>
+        <a class="btn ghost" href="#try">Try it on this page</a>
+      </div>
+      <p class="meta">Free and open source. macOS 14.4 or later. 4.3 MB. <a href="releases.html">All versions</a></p>
+    </div>
+    <img class="shot" src="images/history.jpg" width="1200" height="820" alt="Notes Archiver showing a note with a checklist, a table and a picture, next to its history of four versions">
+  </div>
+</section>
+
+<div class="beta"><div class="in"><p><strong>This is a beta.</strong> It has been used on one person's Mac so far. Keep a backup, and do not delete notes because this app has them.</p></div></div>
+
+<section class="band alt" id="try">
+  <div class="in">
+    <h2>Drag through the life of a note</h2>
+    <p class="lede">Four versions, saved by four checks. Turn on the changes to see what was added and removed.</p>
+    <div class="demo">
+      <div class="bar" style="display:block"><p id="verlab" aria-live="polite" style="margin:0 0 6px"></p><input class="slide" id="ver" type="range" min="1" max="4" value="2" aria-label="Version of the note"><div class="vers" aria-hidden="true"><span>Oldest</span><span>Newest</span></div>
+      <label style="display:inline-flex;gap:10px;align-items:center;margin-top:10px;min-height:32px"><input type="checkbox" id="chg" checked style="width:20px;height:20px;accent-color:var(--acc)">Show changes</label></div>
+      <div class="note-view"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <h2>What it does</h2>
+    <p class="lede">It works from the menu bar. You open it when you want an earlier version back.</p>
+
+    <div class="feature">
+      <div class="text"><h3>Compare any two versions</h3><p>Added and removed words are marked, line by line, in text, checklists and tables. The two menus let you pick any pair, not only neighbours.</p></div>
+      <img class="crop" src="images/compare.jpg" alt="Two versions of a note compared, with added words in green and removed words in red" loading="lazy">
+    </div>
+    <div class="feature flip">
+      <div class="text"><h3>Deleted is not gone</h3><p>A note you delete stays in the archive, marked <strong>Recently Deleted</strong> and later <strong>Deleted</strong>. If it comes back to Notes, the mark goes away.</p><p>Your folders look the way they do in Notes.</p></div>
+      <img class="crop" src="images/list.jpg" alt="Folders and a list of notes, two of them marked Deleted and Recently Deleted" loading="lazy">
+    </div>
+    <div class="feature">
+      <div class="text"><h3>Voice Memos too</h3><p>Recordings are archived next to your notes and play in the app. One you rename or trim keeps its earlier versions.</p></div>
+      <img class="crop" src="images/home-status.jpg" alt="Home, with counts of notes, versions, voice memos and files" loading="lazy">
+    </div>
+    <div class="grid g3">
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg><h3>Searches every version</h3><p>Also the words Notes found in your pictures. It tells you when a word is only in an earlier version.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 4M15.500 9.500h.01"/></svg><h3>Pictures, scans and drawings</h3><p>Kept with the version they belonged to, along with tables, checklists and files.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><h3>Original data kept</h3><p>If the app cannot read a note yet, a later version of the app may.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v4"/></svg><h3>Plays recordings</h3><p>From memory, without writing them to disk.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l1.500 2h-15zM10 21h4"/></svg><h3>Reminds you</h3><p>If no check has run for 3 days.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3>Locked with Touch ID</h3><p>Or your Mac password. Checks go on while the window is locked.</p></div>
+    </div>
+    <p class="cap">The people and contents in every picture and demo on this site are made up.</p>
+  </div>
+</section>
+
+<section class="band alt" id="versions">
+  <div class="in">
+    <h2>What makes a new version</h2>
+    <p class="lede">The app saves a version when a reader could see a difference. Everything else would only bury the changes you care about.</p>
+    <div class="cols"><div><h3>Saved as a version</h3><ul><li>Words, headings and how text looks</li><li>A checkmark set or removed</li><li>A cell in a table</li><li>A picture, file, scan or drawing</li><li>A link</li></ul></div><div><h3>Not a version</h3><ul><li>A new date alone</li><li>Moving the note to another folder</li><li>Pinning it</li><li>Apple storing the same note differently</li></ul></div></div>
+    <p class="cap">Edits between two checks are saved as one version. Check more often in Settings to keep more steps.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="in">
+    <h2>How it works</h2>
+    <p class="lede">Your notes take one path. No step on it goes through the author or a server of theirs.</p>
+    <div class="path"><div class="st"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>Notes and Voice Memos</b><p>What Apple's apps keep on this Mac. Opened read-only, and nothing is written to their folders.</p></div><div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div><div class="st"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>A check</b><p>Every 15 minutes, after sleep and at login. It saves a version of each note that changed, and removes nothing.</p></div><div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div><div class="st main"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="4" fill="#e3a657"/><rect x="6" y="18" width="52" height="13" rx="4" fill="#f7d398"/><rect x="25" y="37" width="14" height="5" rx="2.5" fill="#8f5d1f"/></svg><b>Your archive</b><p>An encrypted database, with each file and recording encrypted on its own, in a folder you pick.</p></div><div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div><div class="st"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5 13l2.5-8h9L19 13M7 16.5h.01M11 16.5h6"/></svg><b>Your backups</b><p>An encrypted copy on a drive, a network share or iCloud Drive. Your recovery key opens it.</p></div></div>
+    <h3>What it promises</h3>
+    <p class="mute">Each of these is checked by an automatic test, on made-up data.</p>
+    <ul class="prom"><li>A crash loses nothing. Notes and versions are saved all together or not at all.</li><li>A version is saved only when a reader could see a change.</li><li>Nothing in the archive is deleted or changed. The database itself refuses.</li><li>If a macOS update changes how notes are stored, the check stops before it touches that part of the archive.</li><li>Apple's original data is kept for each version.</li><li>Apple's folders are never written to.</li></ul>
+    <p><a href="https://github.com/AxialForge/notes-archiver/blob/main/docs/Architecture.md">How it works inside, for developers</a></p>
+  </div>
+</section>
+
+<section class="band alt" id="backups">
+  <div class="in">
+    <h2>Backups that go back a year</h2>
+    <p class="lede">Each backup is a restore point. Newer ones are kept close together, older ones further apart.</p>
+    <div class="pts"><div class="row"><b>7 daily</b><div class="cells" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i></div></div><div class="row"><b>4 weekly</b><div class="cells" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div></div><div class="row"><b>12 monthly</b><div class="cells" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div></div></div>
+    <div class="grid g3">
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3>Encrypted before it leaves</h3><p>Everything in a backup is encrypted with your key. iCloud Drive or a shared drive only ever holds unreadable files.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><h3>You can prove it works</h3><p><strong>Verify</strong> reads the whole backup to prove it can be restored. Do it once for each new place, and now and then after that.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg><h3>One key brings it back</h3><p>On a new Mac you need only the backup and your recovery key. Restoring makes a new folder and never changes an existing archive.</p></div>
+    </div>
+    <div class="note" role="note"><strong>Known problems in version 0.1.0</strong><ul><li>If the backup drive is unplugged during a restore, the restore can finish as if it worked, with files and recordings left out. The last screen says how many. If it names any, restore again.</li><li>If a file or recording in the archive on your Mac is damaged and its size has changed, the next backup to a drive or share can replace the good copy in the backup.</li><li>If the newest restore point is damaged, the app says the recovery key is wrong, even when it is right.</li><li>If a restore was cut off, a folder ending in “(unfinished)” can block the next one. Delete that folder and try again.</li></ul><p>Keep backups in two places, and connect the drive before you start a restore.</p></div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="in">
+    <h2>What stays private, and what does not</h2>
+    <p class="lede">No account, no analytics, no ads. The author never sees your data.</p>
+    <div class="scroll"><table class="tbl"><thead><tr><th>What</th><th>Encrypted?</th><th>Good to know</th></tr></thead><tbody><tr><td>The archive</td><td class="yes">Yes</td><td>AES-256, for the database and every file and recording</td></tr><tr><td>Backups</td><td class="yes">Yes</td><td>File sizes, dates and the number of notes, recordings and files can be seen</td></tr><tr><td>Files you open in another app</td><td class="no">No</td><td>Kept in a private temporary folder, which is emptied when the app locks or quits</td></tr><tr><td>Notes itself</td><td class="no">No</td><td>The app does not change how Apple stores your notes. FileVault protects them</td></tr></tbody></table></div>
+    <p><strong>Network:</strong> the app makes no connections of its own, so it cannot tell you about a new version. <strong>Help &gt; Look for a New Version</strong> opens the download page in your browser.</p>
+    <p><a href="privacy.html">Everything it reads and stores</a></p>
+  </div>
+</section>
+
+<section class="band alt" id="install">
+  <div class="in">
+    <h2>Install it</h2>
+    <p class="lede">The sooner the first check runs, the further back your history goes.</p>
+    <div class="note good" role="note"><strong>Signed and checked by Apple's notary service</strong><p>So it opens like any other app from the web. That is an automatic check for malware, not an App Store review.</p></div>
+    <div class="grid g2">
+      <div><h3>Download and open</h3><ol class="steps"><li><a href="https://github.com/AxialForge/notes-archiver/releases/latest/download/NotesArchiver.dmg">Download NotesArchiver.dmg</a>.</li><li>Open it and drag <strong>Notes Archiver</strong> to <strong>Applications</strong>.</li><li>Open it from Applications. macOS asks once if you want to open an app from the internet.</li></ol>
+        <p class="small mute">To check your download, compare its SHA-256 with the one on the <a href="releases.html">releases page</a>: <code>shasum -a 256 ~/Downloads/NotesArchiver.dmg</code></p></div>
+      <div><h3>Set it up</h3><ol class="steps"><li>Open Notes and Voice Memos once, and wait until everything from your iPhone shows up.</li><li>Allow <strong>Full Disk Access</strong> when the setup asks. macOS has no smaller permission that covers Notes.</li><li>Choose a folder on this Mac or an attached drive.</li><li><strong>Save the recovery key somewhere other than this Mac.</strong> Nobody can recover it for you.</li><li>Add a backup place, then click <strong>Verify</strong>.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in">
+    <h2>Questions and limits</h2>
+    <p class="lede">What it cannot do matters as much as what it can.</p>
+    <div class="cols"><div><h3>What it cannot do</h3><ul><li>Bring back edits made before the first check</li><li>Read locked notes. Apple encrypts them, and the app never asks for their password</li><li>Fetch files that exist only in iCloud. It counts them, and tries again on every check</li><li>Put notes back into Notes, or export them. You can copy text, and open files and recordings</li></ul></div><div><h3>What it needs</h3><ul><li>macOS 14.4 or later, on Apple silicon or Intel. So far it has been used on macOS 27 with Apple silicon</li><li>Full Disk Access</li><li>Notes and Voice Memos turned on in iCloud, if you want what is on your iPhone</li></ul></div></div>
+    <div style="margin-top:26px"><details><summary>Why isn't it on the Mac App Store?</summary><p>No. App Store apps must run in Apple's sandbox, which keeps them away from the Notes database. Reading that database is the whole point of this app, so it is released here instead, free, with its source code public.</p></details><details><summary>What happens when I lock a note?</summary><p>New versions can no longer be read, and the app lists the note by its title. What was archived <strong>before</strong> you locked it stays readable in the archive. To keep a note out, lock it before the first check.</p></details><details><summary>Are drawings handled well?</summary><p>Mostly. Apple does not document how it stores them, so a drawing may get a version too many or too few.</p></details><details><summary>Are shared notes archived?</summary><p>Yes. Notes others share with you are archived too. Think of them, and follow the law where you live.</p></details><details><summary>Is it really free?</summary><p>Yes. It is free and open source under the MIT licence. There is no paid version, account or advert.</p></details><details><summary>What if I lose the recovery key?</summary><p>As long as this Mac works, the app can show it again under Settings. If the Mac and the key are both gone, nobody can open the archive or its backups, and that includes the author.</p></details><details><summary>How do I remove it?</summary><p>Turn off <strong>Start at login</strong> in Settings, quit from the menu bar, and move the app to the Trash. Your archive and backups stay until you delete them. Without the key in your Keychain or your recovery key, nothing can open them again.</p></details></div>
+  </div>
+</section>
+
+<section class="band alt" id="more">
+  <div class="in">
+    <h2>The other archivers</h2>
+    <p class="lede">Three more apps that work the same way. Each keeps its own archive and its own key.</p>
+    <div class="sis"><a href="https://axialforge.github.io/message-archiver/"><img src="images/message.png" alt="" loading="lazy"><div><b>Message Archiver</b><span>Chats, photos and calls from Messages</span></div></a><a href="https://axialforge.github.io/voicemail-archiver/"><img src="images/voicemail.png" alt="" loading="lazy"><div><b>Voicemail Archiver</b><span>Recordings and transcripts from the Phone app</span></div></a><a href="https://axialforge.github.io/contacts-archiver/"><img src="images/contacts.png" alt="" loading="lazy"><div><b>Contacts Archiver</b><span>Every earlier version of every card</span></div></a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Notes Archiver, MIT licence, © 2026 AxialForge</span>
+    <a href="https://axialforge.github.io/">All AxialForge apps</a>
+    <a href="releases.html">Releases</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/notes-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/notes-archiver/issues">Report a problem</a>
+    <span>Not made by, or connected to, Apple. Apple Notes, Voice Memos, iCloud and Touch ID are trademarks of Apple Inc.</span>
+    <span>This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var K=["t","l","h1","rain","stove","bags","map","h2","cabin","car","food","boat"];
+  var V=[
+   ["Dec 13, as found at the first check",{t:"Cabin weekend",l:"We leave on Friday at 9. Bring the cooler.",h1:"Packing",rain:"☐ Rain jackets",stove:"☐ Camp stove",bags:"☐ Sleeping bags",h2:"Costs",cabin:"Cabin, 4 nights | 480 | Ann",car:"Car | 210 | Ben",food:"Food | 150 |",boat:"Ask Ben about the boat."}],
+   ["Dec 17",{l:"We leave on Friday at 7, not at 9. Bring the small cooler.",rain:"☑ Rain jackets",map:"☐ Map of the trails",car:"Car | 265 | Ben",food:"Food | 150 | Leo"}],
+   ["Dec 20",{stove:"☑ Camp stove"}],
+   ["Today",{bags:"☐ Two warm sleeping bags",boat:null}]],S=[],o={};
+  V.forEach(function(v){o=Object.assign({},o,v[1]);S.push(o)});
+  var r=document.getElementById("ver"),c=document.getElementById("chg"),box=document.querySelector(".note-view"),lab=document.getElementById("verlab");
+  function words(a,b){ // longest common run of words
+    a=a.split(" ");b=b.split(" ");var m=[],i,j,out=[];
+    for(i=a.length;i>=0;i--){m[i]=[];for(j=b.length;j>=0;j--)m[i][j]=i===a.length||j===b.length?0:a[i]===b[j]?m[i+1][j+1]+1:Math.max(m[i+1][j],m[i][j+1])}
+    i=j=0;while(i<a.length||j<b.length){if(i<a.length&&j<b.length&&a[i]===b[j]){out.push(["",a[i]]);i++;j++}else if(i<a.length&&(j===b.length||m[i+1][j]>=m[i][j+1]))out.push(["del",a[i++]]);else out.push(["ins",b[j++]])}
+    return out}
+  function draw(){
+    var n=+r.value-1,now=S[n],was=n?S[n-1]:null;box.textContent="";
+    lab.innerHTML="Version "+(n+1)+" of 4: <b>"+V[n][0]+"</b>"+(c.checked&&n?", compared with "+V[n-1][0].split(",")[0]:"");
+    r.setAttribute("aria-valuetext",V[n][0]);
+    K.forEach(function(k){
+      var a=was&&c.checked?was[k]:now[k],b=now[k];if(!a&&!b)return;
+      var d=document.createElement("div");d.className=k==="t"?"t":k[0]==="h"&&k.length===2?"h":"";
+      if(a===b||!was||!c.checked)d.textContent=b;
+      else if(!a){d.className+=" add";var s=document.createElement("ins");s.textContent=b;d.append(s)}
+      else if(!b){d.className+=" rem";var e=document.createElement("del");e.textContent=a;d.append(e)}
+      else words(a,b).forEach(function(w){var x=document.createElement(w[0]||"span");x.textContent=w[1];d.append(x," ")});
+      box.append(d)});
+  }
+  r.oninput=c.onchange=draw;draw();
+})();
+</script>
+</body>
+</html>

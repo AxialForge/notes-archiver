@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes Archiver privacy</title>
+<meta name="description" content="What Notes Archiver reads, stores and encrypts.">
+<meta property="og:title" content="Notes Archiver privacy">
+<meta property="og:description" content="What Notes Archiver reads, stores and encrypts.">
+<meta property="og:image" content="https://axialforge.github.io/notes-archiver/images/history.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Notes Archiver</a>
+    <nav aria-label="Site">
+      <a href="./#try">Try it</a>
+      <a href="./#features">Features</a>
+      <a href="./#how" class="opt">How it works</a>
+      <a href="./#install">Install</a>
+      <a href="guide.html">Guide</a>
+      <a href="privacy.html" class="opt" aria-current="page">Privacy</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/notes-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="band"><div class="in">
+<h1>Privacy</h1>
+<div class="doc"><nav class="toc" aria-label="On this page"><a href="#what-it-reads">What it reads</a><a href="#what-it-stores">What it stores</a><a href="#what-is-not-encrypted">What is not encrypted</a><a href="#what-the-lock-does">What the lock does</a><a href="#icloud-drive">iCloud Drive</a><a href="#other-people">Other people</a></nav>
+<article>
+
+<p>Notes Archiver has no account, no analytics and no ads. The authors never see your data.</p>
+<p><strong>Network:</strong> the app makes no connections of its own. Links in the Help menu and in your notes open in your browser when you click them. If you use iCloud Drive or a network share for backups, macOS does the transfer.</p>
+<h2 id="what-it-reads">What it reads</h2>
+<div class="scroll"><table class="tbl"><thead><tr><th>What</th><th>Why</th></tr></thead><tbody><tr><td>The Notes database and files in <code>~/Library/Group Containers/group.com.apple.notes</code></td><td>To archive notes. Opened read-only.</td></tr><tr><td>The Voice Memos database and recordings in <code>~/Library/Group Containers/group.com.apple.VoiceMemos.shared</code></td><td>To archive recordings. Opened read-only.</td></tr><tr><td>Whether macOS's own list of permissions can be opened</td><td>To tell if Full Disk Access is on. Nothing in it is read.</td></tr></tbody></table></div>
+<p><strong>Full Disk Access</strong> lets an app read far more than this. macOS has no smaller permission that covers Notes. The source code is public so anyone can check what is read.</p>
+<h2 id="what-it-stores">What it stores</h2>
+<ul><li><strong>The archive</strong>, in the folder you choose. The database is encrypted with SQLCipher (AES-256), each file and recording with AES-256-GCM.</li><li><strong>The key</strong>, in your login Keychain. The recovery key is the same key in readable form.</li><li><strong>Settings</strong>, such as the schedule and backup locations, in the app's preferences. They hold no notes.</li><li><strong>Backups</strong>, where you put them. Encrypted with the same key. File names, sizes, dates, and the number of notes, recordings and files can be seen without it.</li></ul>
+<p><strong>The archive remembers what you delete.</strong> That includes earlier versions of notes you change, delete or lock later.</p>
+<h2 id="what-is-not-encrypted">What is not encrypted</h2>
+<ul><li><strong>Voice memos</strong> play from memory and are not written to disk.</li><li><strong>Files and recordings you open in another app</strong> are decrypted to a private temporary folder. It is emptied when the app locks, when you close the window and when you quit.</li><li><strong>Notes itself.</strong> The app does not change how Apple stores your notes. Turn on FileVault to protect them.</li></ul>
+<h2 id="what-the-lock-does">What the lock does</h2>
+<p>Touch ID or your Mac password guards the window, and locking clears what was loaded. Checks go on while it is locked. It does not protect against software that runs as you with full access to this Mac.</p>
+<h2 id="icloud-drive">iCloud Drive</h2>
+<p>If you add iCloud Drive as a backup place, the app writes encrypted files into it, and macOS uploads them to Apple. Apple cannot read them without your key.</p>
+<h2 id="other-people">Other people</h2>
+<p>Notes others share with you, and recordings of other people, are archived too. Think of them, and follow the law where you live.</p>
+</article></div>
+</div></div>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Notes Archiver, MIT licence, © 2026 AxialForge</span>
+    <a href="https://axialforge.github.io/">All AxialForge apps</a>
+    <a href="releases.html">Releases</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/notes-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/notes-archiver/issues">Report a problem</a>
+    <span>Not made by, or connected to, Apple. Apple Notes, Voice Memos, iCloud and Touch ID are trademarks of Apple Inc.</span>
+    <span>This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
