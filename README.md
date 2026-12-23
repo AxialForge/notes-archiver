@@ -4,7 +4,7 @@
 
 Notes Archiver keeps a **permanent, encrypted copy of your Apple Notes, with the history of every note**, and of your Voice Memos. If you change or delete something, the earlier version is still there. Everything stays on your Mac.
 
-**[Download the latest version](https://github.com/AxialForge/notes-archiver/releases/latest/download/NotesArchiver.dmg)** · [Guide](docs/Guide.md) · [Privacy](docs/Privacy.md) · [Releases](https://github.com/AxialForge/notes-archiver/releases)
+**[Download the latest version](https://github.com/AxialForge/notes-archiver/releases/latest/download/NotesArchiver.dmg)** · [Website](https://axialforge.github.io/notes-archiver/) · [Guide](docs/Guide.md) · [Privacy](docs/Privacy.md) · [Releases](https://github.com/AxialForge/notes-archiver/releases)
 
 ![A note with its history](docs/images/history.jpg)
 
