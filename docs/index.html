@@ -39,7 +39,7 @@
       <h1>Your notes, and what they said before.</h1>
       <p class="lede">Notes Archiver keeps a permanent, encrypted copy of your Apple Notes with the history of every note, and of your Voice Memos. If you change or delete something, the earlier version is still there.</p>
       <div class="cta">
-        <a class="btn pri" href="https://github.com/AxialForge/notes-archiver/releases/latest/download/NotesArchiver.dmg">Download 0.1.0 beta</a>
+        <a class="btn pri" href="https://github.com/AxialForge/notes-archiver/releases/latest/download/NotesArchiver.dmg">Download 0.1.1 beta</a>
         <a class="btn ghost" href="#try">Try it on this page</a>
       </div>
       <p class="meta">Free and open source. macOS 14.4 or later. 4.3 MB. <a href="releases.html">All versions</a></p>
@@ -122,7 +122,7 @@
       <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><h3>You can prove it works</h3><p><strong>Verify</strong> reads the whole backup to prove it can be restored. Do it once for each new place, and now and then after that.</p></div>
       <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg><h3>One key brings it back</h3><p>On a new Mac you need only the backup and your recovery key. Restoring makes a new folder and never changes an existing archive.</p></div>
     </div>
-    <div class="note" role="note"><strong>Known problems in version 0.1.0</strong><ul><li>If the backup drive is unplugged during a restore, the restore can finish as if it worked, with files and recordings left out. The last screen says how many. If it names any, restore again.</li><li>If a file or recording in the archive on your Mac is damaged and its size has changed, the next backup to a drive or share can replace the good copy in the backup.</li><li>If the newest restore point is damaged, the app says the recovery key is wrong, even when it is right.</li><li>If a restore was cut off, a folder ending in “(unfinished)” can block the next one. Delete that folder and try again.</li></ul><p>Keep backups in two places, and connect the drive before you start a restore.</p></div>
+    <div class="note" role="note"><strong>Known problems in version 0.1.1</strong><ul><li>If the backup drive is unplugged while <strong>Verify</strong> runs, good files may be reported as damaged. Connect the drive and verify again.</li></ul><p>Versions before this one had more serious problems with backups and restores, so <a href="releases.html">update</a> if you have an older one. Keep backups in two places.</p></div>
   </div>
 </section>
 
